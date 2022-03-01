@@ -12,14 +12,24 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.fml.network.NetworkEvent;
 import net.minecraftforge.fml.network.PacketDistributor;
 
+import java.util.UUID;
 import java.util.function.Supplier;
 
 public class StartRollMessage {
+	UUID playerID = null;
+
+	public UUID getPlayerID() {
+		return playerID;
+	}
+
 	public void encode(PacketBuffer packet) {
+		packet.writeLong(playerID.getMostSignificantBits());
+		packet.writeLong(playerID.getLeastSignificantBits());
 	}
 
 	public static StartRollMessage decode(PacketBuffer packet) {
 		StartRollMessage message = new StartRollMessage();
+		message.playerID = new UUID(packet.readLong(), packet.readLong());
 		return message;
 	}
 
@@ -27,9 +37,11 @@ public class StartRollMessage {
 	public void handleClient(Supplier<NetworkEvent.Context> contextSupplier) {
 		contextSupplier.get().enqueueWork(() -> {
 			if (contextSupplier.get().getNetworkManager().getDirection() == PacketDirection.CLIENTBOUND) {
-				PlayerEntity startPlayer = Minecraft.getInstance().player;
-				if (startPlayer == null) return;
+				PlayerEntity player = Minecraft.getInstance().player;
+				if (player == null) return;
+				PlayerEntity startPlayer = player.getEntityWorld().getPlayerByUuid(playerID);
 
+				if (startPlayer == null) return;
 				Parkourability parkourability = Parkourability.get(startPlayer);
 				if (parkourability == null) return;
 
@@ -45,6 +57,7 @@ public class StartRollMessage {
 
 	public static void send(ServerPlayerEntity player) {
 		StartRollMessage message = new StartRollMessage();
-		ParCool.CHANNEL_INSTANCE.send(PacketDistributor.PLAYER.with(() -> player), message);
+		message.playerID = player.getUniqueID();
+		ParCool.CHANNEL_INSTANCE.send(PacketDistributor.ALL.noArg(), message);
 	}
 }
