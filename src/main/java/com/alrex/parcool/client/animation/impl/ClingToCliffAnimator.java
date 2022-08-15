@@ -28,6 +28,6 @@ public class ClingToCliffAnimator extends Animator {
 				)
 				.makeArmsNatural()
 				.makeLegsLittleMoving()
-				.End();
+				.end();
 	}
 }
