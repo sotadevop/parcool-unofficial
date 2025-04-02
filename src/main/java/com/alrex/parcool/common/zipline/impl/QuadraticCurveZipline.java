@@ -2,40 +2,32 @@ package com.alrex.parcool.common.zipline.impl;
 
 import com.alrex.parcool.common.zipline.Zipline;
 import net.minecraft.util.math.AxisAlignedBB;
-import net.minecraft.util.math.MathHelper;
 import net.minecraft.util.math.vector.Vector3d;
-import net.minecraft.util.math.vector.Vector3f;
 
 public class QuadraticCurveZipline extends Zipline {
-    public QuadraticCurveZipline(Vector3f point1, Vector3f point2) {
+    public QuadraticCurveZipline(Vector3d point1, Vector3d point2) {
         super(point1, point2);
     }
 
     @Override
-    public Vector3d getMidPoint(float t) {
-        Vector3f start = getStartPos();
-        return getMidPointOffsetFromStart(t).add(start.x(), start.y(), start.z());
-    }
-
-    @Override
     public Vector3d getMidPointOffsetFromStart(float t) {
-        float x = getOffsetToEndFromStart().x() * t;
-        float z = getOffsetToEndFromStart().z() * t;
-        float y = getOffsetToEndFromStart().y() * t * t;
+        double x = getOffsetToEndFromStart().x() * t;
+        double z = getOffsetToEndFromStart().z() * t;
+        double y = getOffsetToEndFromStart().y() * t * t;
         return new Vector3d(x, y, z);
     }
 
     @Override
     public float getSlope(float t) {
-        return 2 * getOffsetToEndFromStart().y() * MathHelper.fastInvSqrt(getOffsetToEndFromStart().x() * getOffsetToEndFromStart().x() + getOffsetToEndFromStart().z() * getOffsetToEndFromStart().z());
+        return (float) (2 * t * getOffsetToEndFromStart().y() / getHorizontalDistance());
     }
 
     @Override
     public float getParameter(Vector3d position) {
-        float offsetX = getOffsetToEndFromStart().x();
-        float offsetZ = getOffsetToEndFromStart().z();
+        double offsetX = getOffsetToEndFromStart().x();
+        double offsetZ = getOffsetToEndFromStart().z();
         return (float) (((position.x() - getStartPos().x()) * offsetX + (position.z() - getStartPos().z()) * offsetZ) /
-                (offsetX * offsetX + offsetZ * offsetZ));
+                (getHorizontalDistance() * getHorizontalDistance()));
     }
 
     // length along curve from point of t=0
@@ -51,7 +43,7 @@ public class QuadraticCurveZipline extends Zipline {
     @Override
     public double getMovedPositionByParameterApproximately(float currentT, float movement) {
         //Movement along a quadratic curve is difficult to calculate mathematically precisely
-        double xzLength = Math.sqrt(getOffsetToEndFromStart().x() * getOffsetToEndFromStart().x() + getOffsetToEndFromStart().z() * getOffsetToEndFromStart().z());
+        double xzLength = getHorizontalDistance();
         double a = getOffsetToEndFromStart().y() / (xzLength * xzLength);
 
         // use linear interpolation for avoiding division by zero
