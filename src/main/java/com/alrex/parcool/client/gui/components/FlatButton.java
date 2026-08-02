@@ -45,12 +45,16 @@ public class FlatButton extends AbstractButton {
         if (shadow && active) {
             fill(poseStack, x, y, x + width + 1, y + height + 1, shadowColor);
         }
-        if (isHovered) RenderSystem.setShaderColor(0.85f, 0.85f, 0.85f, 0.85f);
-        else RenderSystem.setShaderColor(1f, 1f, 1f, 1f);
+        if (active) {
+            if (isHovered) RenderSystem.setShaderColor(0.85f, 0.85f, 0.85f, 0.85f);
+            else RenderSystem.setShaderColor(1f, 1f, 1f, 1f);
+        } else {
+            RenderSystem.setShaderColor(0.5f, 0.5f, 0.5f, 0.5f);
+        }
         fill(poseStack, x, y, x + width, y + height, backColor);
-        RenderSystem.setShaderColor(1f, 1f, 1f, 1f);
         var message = getMessage();
         font.draw(poseStack, message, x + (width - font.width(message)) / 2f, 1 + y + (height - font.lineHeight) / 2f, txtColor);
+        RenderSystem.setShaderColor(1f, 1f, 1f, 1f);
     }
 
     @Override
