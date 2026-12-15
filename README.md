@@ -49,13 +49,51 @@ All keys can be changed in **Options > Controls > Key Binds > ParCool**.
 Vaulting triggers when you sprint at a ~1 block obstacle with free space behind it. If it gets in
 the way (for example on hills), the settings can make it require a key press.
 
-## What is included
+## Features
 
-Everything from ParCool **3.4.3.3** (the version this port is based on), tested in game on 26.3:
-all parkour actions, animations, stamina, the zipline, the energy drinks, the settings screen.
+Everything from ParCool **3.4.3.3** (the version this port is based on), tested in game on 26.3.
 
-Not included: features that only exist in **ParCool 4.0** (grappling hook, skill tree, equipment,
-new animation engine). 4.0 is a rewrite and has no Fabric version.
+### Parkour moves
+
+Each move can be switched on or off in the settings.
+
+- **Climbing:** grab a ledge and hang (Cling To Cliff), pull yourself up (Climb Up), climb poles, hang from bars
+  (Hang Down) and jump off them (Hang-Down Jump).
+- **Walls:** run along a wall (Horizontal Wall-Run), run up a wall (Wall Run), jump off a wall (Wall Jump) and slide
+  down it slowly (Wall Slide).
+- **Running and jumping:** a faster sprint (Fast Run), vault over low obstacles, a charged jump, a cat leap, a quick
+  turn and flips.
+- **Low moves:** crawl, slide under gaps, swim by crawling, and hide inside a block.
+- **Landing:** roll or breakfall to take less fall damage (with a bonus for perfect timing), a safety tap, and sky
+  diving and diving into water from height.
+- **Dodge:** sidestep or step back on the ground.
+- **Water:** swim faster (Fast Swim).
+- **Animations** for the moves.
+
+### Stamina
+
+- **A stamina bar** that moves use up, in a normal or a light HUD style, with its position adjustable.
+- **Exhaustion slows you down** when stamina runs out (can be switched off).
+- **Infinite stamina,** always or only in Creative.
+
+### Items and blocks
+
+- **Zipline:** wooden and iron zipline hooks with a zipline rope between them to ride.
+- **Energy drinks:** potions (normal, splash and lingering) and tipped arrows that give the Inexhaustible effect
+  (stamina that doesn't run out), plus a weaker version.
+- **ParCool Guide** book.
+
+### Settings
+
+- **Settings screen** (Alt + P) to switch moves on or off, choose the HUD and stamina type, and change how each move
+  is triggered (for example vaulting only with a key press).
+- **Turn ParCool on or off** anytime (Ctrl + P).
+- **Servers can limit moves** for every player.
+
+### Not included
+
+Features that only exist in **ParCool 4.0** (grappling hook, skill tree, equipment, new animation engine). 4.0
+is a rewrite and has no Fabric version.
 
 ## Changes compared to the original
 
