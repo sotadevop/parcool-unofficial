@@ -1,4 +1,4 @@
-# ParCool! for Fabric 26.3 (unofficial port)
+# ParCool Unofficial
 
 An unofficial port of **ParCool!**, the parkour mod by **alRex_U**, to **Minecraft 26.3** on **Fabric**.
 
@@ -7,10 +7,6 @@ wall jump, crawl, slide, vault, roll, dodge, flip, ride ziplines and more.
 
 > This is **not** the official ParCool. The original mod only exists for NeoForge/Forge up to
 > Minecraft 1.21.11. Please report problems with this port **here**, not to alRex_U.
-
-## Download
-
-Get the jar from the [Releases](../../releases) page.
 
 ## Requirements
 
@@ -25,10 +21,10 @@ Get the jar from the [Releases](../../releases) page.
 Optional: [Mod Menu](https://modrinth.com/mod/modmenu) adds a **Configure** button that opens
 ParCool's settings.
 
-## Installing
+## Install
 
 1. Install Fabric API and Architectury API for 26.3 (for example through your launcher's mod browser).
-2. Put the ParCool jar from Releases into your `mods` folder.
+2. Download the jar from the [latest release](../../releases/latest) and put it into your `mods` folder.
 3. If you use another crawl mod (such as *Crawl*), disable it: ParCool has its own crawl.
 
 Back up your world before using it in a world you care about.
@@ -77,14 +73,9 @@ new animation engine). 4.0 is a rewrite and has no Fabric version.
   [CurseForge](https://www.curseforge.com/minecraft/mc-mods/parcool)).
 - **sanufsoii**: the Architectury/Fabric port for 1.21.x this fork builds on
   ([parcool-unofficial](https://github.com/sanufsoiii/parcool-unofficial)).
-- **sotadevop**: the port to Minecraft 26.3.
+- **sota**: the port to Minecraft 26.3.
 
-## License
-
-GNU Lesser General Public License v3.0, the same as the original. The full text is in
-[LICENSE](LICENSE). The complete source code of every release is in this repository.
-
-## Building
+## Building from source
 
 Requires JDK 25. On a fresh checkout `:common` has to be built once first:
 
@@ -98,3 +89,8 @@ Every push is built by GitHub Actions (`.github/workflows/build.yml`). Besides c
 dedicated server and a headless client and checks that every mixin applies to the Minecraft
 version, so a changed Minecraft method fails CI instead of crashing a game. See
 [BUILDING.md](BUILDING.md) for details.
+
+## License
+
+GNU Lesser General Public License v3.0, the same as the original. The full text is in
+[LICENSE](LICENSE). The complete source code of every release is in this repository.
