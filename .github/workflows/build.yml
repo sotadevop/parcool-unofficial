@@ -7,7 +7,7 @@ on:
     paths-ignore:
       - '.github/probe-request.env'
   workflow_dispatch:
-  # Publishing a release on GitHub (with a new tag such as mc26.3-port.1) builds that tag and
+  # Publishing a release on GitHub (with a new tag such as v3.4.3.3+port.1, titled "ParCool Unofficial 3.4.3.3+port.1") builds that tag and
   # attaches the jar to the release.
   release:
     types: [published]
